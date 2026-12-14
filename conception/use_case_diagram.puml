@@ -1,0 +1,102 @@
+
+@startuml
+
+left to right direction
+
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Utilisateur" as User
+
+rectangle "Application de gestion de cinémas" {
+
+    package "Gestion des villes" {
+        usecase "Ajouter une ville" as AddCity
+        usecase "Modifier une ville" as EditCity
+        usecase "Supprimer une ville" as DeleteCity
+    }
+
+    package "Gestion des cinémas" {
+        usecase "Ajouter un cinéma" as AddCinema
+        usecase "Modifier un cinéma" as EditCinema
+        usecase "Supprimer un cinéma" as DeleteCinema
+    }
+
+    package "Gestion des films" {
+        usecase "Ajouter un film" as AddFilm
+        usecase "Modifier un film" as EditFilm
+        usecase "Supprimer un film" as DeleteFilm
+    }
+
+    package "Gestion des séances" {
+        usecase "Ajouter une séance" as AddScreening
+        usecase "Modifier une séance" as EditScreening
+        usecase "Supprimer une séance" as DeleteScreening
+    }
+
+    package "Consultation" {
+        usecase "Afficher toutes les villes" as ListCities
+        usecase "Afficher les cinémas d'une ville" as ListCinemas
+        usecase "Rechercher un cinéma par mot-clé" as SearchCinema
+        usecase "Afficher les films d'un cinéma" as ListFilms
+        usecase "Afficher les séances d'un film" as ListScreenings
+    }
+
+    usecase "Sélectionner une ville" as SelectCity
+    usecase "Sélectionner un cinéma" as SelectCinema
+    usecase "Sélectionner un film" as SelectFilm
+    usecase "Sélectionner une séance" as SelectScreening
+}
+
+' Gestion des villes
+
+User -- AddCity
+User -- EditCity
+User -- DeleteCity
+
+EditCity ..> SelectCity : <<include>>
+DeleteCity ..> SelectCity : <<include>>
+
+' Gestion des cinémas
+
+User -- AddCinema
+User -- EditCinema
+User -- DeleteCinema
+
+AddCinema ..> SelectCity : <<include>>
+EditCinema ..> SelectCinema : <<include>>
+DeleteCinema ..> SelectCinema : <<include>>
+
+' Gestion des films
+
+User -- AddFilm
+User -- EditFilm
+User -- DeleteFilm
+
+EditFilm ..> SelectFilm : <<include>>
+DeleteFilm ..> SelectFilm : <<include>>
+
+' Gestion des séances
+
+User -- AddScreening
+User -- EditScreening
+User -- DeleteScreening
+
+AddScreening ..> SelectCinema : <<include>>
+AddScreening ..> SelectFilm : <<include>>
+EditScreening ..> SelectScreening : <<include>>
+DeleteScreening ..> SelectScreening : <<include>>
+
+' Consultation
+
+User -- ListCities
+User -- ListCinemas
+User -- SearchCinema
+User -- ListFilms
+User -- ListScreenings
+
+ListCinemas ..> SelectCity : <<include>>
+ListFilms ..> SelectCinema : <<include>>
+ListScreenings ..> SelectFilm : <<include>>
+
+@enduml
