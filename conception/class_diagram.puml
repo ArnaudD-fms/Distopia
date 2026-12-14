@@ -1,0 +1,34 @@
+
+@startuml
+
+skinparam classAttributeIconSize 0
+hide empty methods
+
+class City {
+    - id : Long
+    - name : String
+    - department : String
+}
+
+class Cinema {
+    - id : Long
+    - name : String
+    - address : String
+}
+
+class Film {
+    - id : Long
+    - name : String
+    - synopsis : String
+}
+
+class CinemaScreening {
+    - id : Long
+    - startTime : LocalDateTime
+}
+
+City "1" -- "0..*" Cinema : possède
+Cinema "1" -- "0..*" CinemaScreening : programme
+Film "1" -- "0..*" CinemaScreening : concerne
+
+@enduml
