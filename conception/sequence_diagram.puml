@@ -1,0 +1,88 @@
+
+@startuml
+
+title Diagramme de séquence - Ajouter un cinéma
+
+autonumber
+hide footbox
+skinparam shadowing false
+
+actor "Utilisateur" as User
+boundary "CinemaView" as View
+control "CinemaController" as Controller
+participant "CinemaService" as Service
+participant "CityRepository" as CityRepo
+participant "CinemaRepository" as CinemaRepo
+database "Database" as DB
+
+== Affichage du formulaire ==
+
+User -> View : Cliquer sur "Ajouter un cinéma"
+activate User
+View -> Controller : GET /cinemas/add
+activate View
+Controller -> Service : getAllCities()
+activate Controller
+Service -> CityRepo : findAll()
+activate Service
+CityRepo -> DB : Récupérer les villes
+activate CityRepo
+activate DB
+DB --> CityRepo : Liste des villes
+CityRepo --> Service : List<City>
+Service --> Controller : List<City>
+
+Controller --> View : Formulaire + liste des villes
+View --> User : Afficher le formulaire
+
+== Soumission du formulaire ==
+
+User -> View : Saisir le nom, l'adresse\net sélectionner une ville
+View -> Controller : POST /cinemas/add\n(name, address, cityId)
+
+Controller -> Controller : Valider les données
+
+alt Données invalides
+
+    Controller --> View : Formulaire + erreurs
+    View --> User : Afficher les erreurs
+
+else Données valides
+
+    Controller -> Service : addCinema(name, address, cityId)
+
+    Service -> CityRepo : findById(cityId)
+    CityRepo -> DB : Rechercher la ville
+    DB --> CityRepo : Résultat
+    CityRepo --> Service : Optional<City>
+
+    alt Ville existante
+
+        Service -> Service : Créer un objet Cinema\net l'associer à la ville
+
+        Service -> CinemaRepo : save(cinema)
+        activate CinemaRepo
+        CinemaRepo -> DB : Enregistrer le cinéma
+        DB --> CinemaRepo : Cinéma enregistré
+        deactivate DB
+        CinemaRepo --> Service : Cinema
+                deactivate CinemaRepo
+        deactivate CityRepo
+        Service --> Controller : Cinema enregistré
+        Controller --> View : Redirection vers /cinemas
+        View --> User : Afficher la liste actualisée
+
+    else Ville inexistante
+
+        Service --> Controller : Erreur métier
+        deactivate Service
+        Controller --> View : Formulaire + erreur
+        deactivate Controller
+        View --> User : Afficher le message d'erreur
+        deactivate View
+        deactivate User
+    end
+
+end
+
+@enduml

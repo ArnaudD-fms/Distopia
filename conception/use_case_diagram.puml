@@ -43,8 +43,11 @@ rectangle "Application de gestion de cinémas" {
     }
 
     usecase "Sélectionner une ville" as SelectCity
+    usecase "Sélectionner une ville" as SelectCity2
     usecase "Sélectionner un cinéma" as SelectCinema
+    usecase "Sélectionner un cinéma" as SelectCinema2
     usecase "Sélectionner un film" as SelectFilm
+    usecase "Sélectionner un film" as SelectFilm2
     usecase "Sélectionner une séance" as SelectScreening
 }
 
@@ -95,8 +98,8 @@ User -- SearchCinema
 User -- ListFilms
 User -- ListScreenings
 
-ListCinemas ..> SelectCity : <<include>>
-ListFilms ..> SelectCinema : <<include>>
-ListScreenings ..> SelectFilm : <<include>>
+ListCinemas ..> SelectCity2 : <<include>>
+ListFilms ..> SelectCinema2 : <<include>>
+ListScreenings ..> SelectFilm2 : <<include>>
 
 @enduml
