@@ -17,4 +17,9 @@ public class City {
 
     @NotBlank(message="Le département est obligatoire")
     private String department;
+
+    public City(String name, String department) {
+        this.name = name;
+        this.department = department;
+    }
 }
