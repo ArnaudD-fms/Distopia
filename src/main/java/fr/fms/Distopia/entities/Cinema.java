@@ -23,4 +23,10 @@ public class Cinema {
     @JoinColumn(name = "city_id")
     @ToString.Exclude
     private City city;
+
+    public Cinema(String name, String address, City city) {
+        this.name = name;
+        this.address = address;
+        this.city = city;
+    }
 }
