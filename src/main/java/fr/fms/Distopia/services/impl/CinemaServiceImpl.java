@@ -1,7 +1,6 @@
 package fr.fms.Distopia.services.impl;
 
 import fr.fms.Distopia.entities.Cinema;
-import fr.fms.Distopia.entities.City;
 import fr.fms.Distopia.dao.CinemaRepository;
 import fr.fms.Distopia.dao.CinemaScreeningRepository;
 import fr.fms.Distopia.services.CinemaService;
@@ -25,7 +24,6 @@ public class CinemaServiceImpl implements CinemaService {
 
     private final CinemaRepository cinemaRepository;
     private final CinemaScreeningRepository cinemaScreeningRepository;
-    private final CityService cityService;
 
     @Override
     public List<Cinema> getAllCinemas() {
