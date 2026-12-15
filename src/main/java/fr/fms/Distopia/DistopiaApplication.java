@@ -1,10 +1,11 @@
 package fr.fms.Distopia;
 
 import fr.fms.Distopia.dao.CinemaScreeningRepository;
-import fr.fms.Distopia.dao.FilmRepository;
 import fr.fms.Distopia.entities.Cinema;
+import fr.fms.Distopia.entities.Film;
 import fr.fms.Distopia.services.CinemaService;
 import fr.fms.Distopia.services.CityService;
+import fr.fms.Distopia.services.FilmService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -15,13 +16,13 @@ public class DistopiaApplication implements CommandLineRunner {
 
 	CityService cityService;
 	CinemaService cinemaService;
-	FilmRepository filmRepository;
+	FilmService filmService;
 	CinemaScreeningRepository cinemaScreeningRepository;
 
-	public DistopiaApplication(CinemaService cinemaService, CityService cityService, FilmRepository filmRepository, CinemaScreeningRepository cinemaScreeningRepository) {
+	public DistopiaApplication(CinemaService cinemaService, CityService cityService, FilmService filmService, CinemaScreeningRepository cinemaScreeningRepository) {
 		this.cinemaService = cinemaService;
 		this.cityService = cityService;
-		this.filmRepository = filmRepository;
+		this.filmService = filmService;
 		this.cinemaScreeningRepository = cinemaScreeningRepository;
 	}
 
@@ -51,7 +52,7 @@ public class DistopiaApplication implements CommandLineRunner {
 		System.out.println("SUPPRESSION D'UNE VILLE");
 		cityService.deleteCity(newCity.getId());*/
 
-		System.out.println("#######################");
+/*		System.out.println("#######################");
 		System.out.println("# TEST DE CinemaService #");
 		System.out.println("#######################");
 
@@ -74,7 +75,30 @@ public class DistopiaApplication implements CommandLineRunner {
 		cinemaService.searchCinemas("UGC").forEach(System.out::println);
 
 		System.out.println("SUPPRESSION D'UNE CINEMA");
-		cinemaService.deleteCinema(newCinema.getId());
+		cinemaService.deleteCinema(newCinema.getId());*/
+
+/*		System.out.println("#######################");
+		System.out.println("# TEST DE FilmService #");
+		System.out.println("#######################");
+
+		filmService.getAllFilms().forEach(System.out::println);
+		Film film = filmService.getFilmById(1L);
+		System.out.println(film);
+
+		System.out.println("CREATION D'UN NOUVEAU FILM");
+		Film newFilm = filmService.saveFilm(new Film("Film_test", "synopsis_test"));
+		System.out.println(newFilm);
+
+		System.out.println("MODIFICATION D'UN FILM");
+		newFilm.setName("Film_test2");
+		filmService.saveFilm(newFilm);
+		System.out.println(filmService.getFilmById(newFilm.getId()));
+
+		System.out.println("RECUPERATION DES FILMS D'UN CINEMA");
+		filmService.getFilmsByCinemaId(6L).forEach(System.out::println);
+
+		System.out.println("SUPPRESSION D'UNE FILM");
+		filmService.deleteFilm(newFilm.getId());*/
 
 	}
 
