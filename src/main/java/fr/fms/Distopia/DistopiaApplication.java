@@ -69,7 +69,6 @@ public class DistopiaApplication implements CommandLineRunner {
 		cinemaScreeningRepository.save(new CinemaScreening(time, cinema, avatar));
 		cinemaScreeningRepository.save(new CinemaScreening(time, cinema, hp));
 		filmRepository.findByCinemaId(cinema.getId()).forEach(System.out::println);
-
 	}
 
 }
