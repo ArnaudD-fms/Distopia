@@ -16,4 +16,9 @@ public class Film {
 
     @Column(columnDefinition = "TEXT")
     private String synopsis;
+
+    public Film(String name, String synopsis) {
+        this.name = name;
+        this.synopsis = synopsis;
+    }
 }

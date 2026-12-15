@@ -27,4 +27,10 @@ public class CinemaScreening {
     @JoinColumn(name = "film_id")
     @ToString.Exclude
     private Film film;
+
+    public CinemaScreening(LocalDateTime startTime, Cinema cinema, Film film) {
+        this.startTime = startTime;
+        this.cinema = cinema;
+        this.film = film;
+    }
 }
