@@ -1,14 +1,17 @@
 package fr.fms.Distopia;
 
-import fr.fms.Distopia.dao.CinemaScreeningRepository;
 import fr.fms.Distopia.entities.Cinema;
+import fr.fms.Distopia.entities.CinemaScreening;
 import fr.fms.Distopia.entities.Film;
+import fr.fms.Distopia.services.CinemaScreeningService;
 import fr.fms.Distopia.services.CinemaService;
 import fr.fms.Distopia.services.CityService;
 import fr.fms.Distopia.services.FilmService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.time.LocalDateTime;
 
 
 @SpringBootApplication
@@ -17,13 +20,13 @@ public class DistopiaApplication implements CommandLineRunner {
 	CityService cityService;
 	CinemaService cinemaService;
 	FilmService filmService;
-	CinemaScreeningRepository cinemaScreeningRepository;
+	CinemaScreeningService cinemaScreeningService;
 
-	public DistopiaApplication(CinemaService cinemaService, CityService cityService, FilmService filmService, CinemaScreeningRepository cinemaScreeningRepository) {
+	public DistopiaApplication(CinemaService cinemaService, CityService cityService, FilmService filmService, CinemaScreeningService cinemaScreeningService) {
 		this.cinemaService = cinemaService;
 		this.cityService = cityService;
 		this.filmService = filmService;
-		this.cinemaScreeningRepository = cinemaScreeningRepository;
+		this.cinemaScreeningService = cinemaScreeningService;
 	}
 
 	public static void main(String[] args) {
@@ -99,6 +102,42 @@ public class DistopiaApplication implements CommandLineRunner {
 
 		System.out.println("SUPPRESSION D'UNE FILM");
 		filmService.deleteFilm(newFilm.getId());*/
+
+		System.out.println("#######################");
+		System.out.println("# TEST DE CinemaScreeningService #");
+		System.out.println("#######################");
+
+		cinemaScreeningService.getAllScreenings().forEach(System.out::println);
+		CinemaScreening screening = cinemaScreeningService.getScreeningById(1L);
+		System.out.println(screening);
+
+		System.out.println("CREATION D'UNE NOUVELLE SEANCE");
+		CinemaScreening newScreening = cinemaScreeningService.saveScreening(
+				new CinemaScreening(LocalDateTime.now(), cinemaService.getCinemaById(1L), filmService.getFilmById(1L)));
+		System.out.println(newScreening);
+
+		System.out.println("MODIFICATION D'UNE SEANCE");
+		newScreening.setCinema(cinemaService.getCinemaById(2L));
+		cinemaScreeningService.saveScreening(newScreening);
+		System.out.println(cinemaScreeningService.getScreeningById(newScreening.getId()));
+
+		System.out.println("RECUPERATION DE TOUTES LES SEANCES D'UN FILM");
+		cinemaScreeningService.getScreeningsByFilmId(1L).forEach(System.out::println);
+
+		System.out.println("RECUPERATION DE TOUTES LES SEANCES D'UN CINEMA");
+		cinemaScreeningService.getScreeningsByCinemaId(6L).forEach(System.out::println);
+
+		System.out.println("RECUPERATION DE TOUTES LES SEANCES D'UN FILM DANS UN CINEMA");
+		CinemaScreening newScreening2 = cinemaScreeningService.saveScreening(
+				new CinemaScreening(
+						LocalDateTime.of(2026, 12, 23, 14, 00),
+						cinemaService.getCinemaById(1L),
+						filmService.getFilmById(1L)));
+		cinemaScreeningService.getScreeningsByCinemaIdAndFilmId(1L, 1L).forEach(System.out::println);
+
+		System.out.println("SUPPRESSION D'UNE SEANCE");
+		cinemaScreeningService.deleteScreening(newScreening.getId());
+		cinemaScreeningService.deleteScreening(newScreening2.getId());
 
 	}
 
