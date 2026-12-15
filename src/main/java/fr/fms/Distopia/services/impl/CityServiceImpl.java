@@ -3,6 +3,7 @@ package fr.fms.Distopia.services.impl;
 import fr.fms.Distopia.dao.CinemaRepository;
 import fr.fms.Distopia.dao.CityRepository;
 import fr.fms.Distopia.entities.City;
+import fr.fms.Distopia.services.CinemaService;
 import fr.fms.Distopia.services.CityService;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
@@ -11,6 +12,11 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Implémentation du service de gestion des villes.
+ *
+ * @see CityService
+ */
 @Service
 @RequiredArgsConstructor
 @Transactional
