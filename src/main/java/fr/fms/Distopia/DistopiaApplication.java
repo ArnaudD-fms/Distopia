@@ -1,31 +1,25 @@
 package fr.fms.Distopia;
 
-import fr.fms.Distopia.dao.CinemaRepository;
 import fr.fms.Distopia.dao.CinemaScreeningRepository;
-import fr.fms.Distopia.dao.CityRepository;
 import fr.fms.Distopia.dao.FilmRepository;
 import fr.fms.Distopia.entities.Cinema;
-import fr.fms.Distopia.entities.CinemaScreening;
-import fr.fms.Distopia.entities.City;
-import fr.fms.Distopia.entities.Film;
+import fr.fms.Distopia.services.CinemaService;
 import fr.fms.Distopia.services.CityService;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import java.time.LocalDateTime;
-import java.util.List;
 
 @SpringBootApplication
 public class DistopiaApplication implements CommandLineRunner {
 
 	CityService cityService;
-	CinemaRepository cinemaRepository;
+	CinemaService cinemaService;
 	FilmRepository filmRepository;
 	CinemaScreeningRepository cinemaScreeningRepository;
 
-	public DistopiaApplication(CinemaRepository cinemaRepository, CityService cityService, FilmRepository filmRepository, CinemaScreeningRepository cinemaScreeningRepository) {
-		this.cinemaRepository = cinemaRepository;
+	public DistopiaApplication(CinemaService cinemaService, CityService cityService, FilmRepository filmRepository, CinemaScreeningRepository cinemaScreeningRepository) {
+		this.cinemaService = cinemaService;
 		this.cityService = cityService;
 		this.filmRepository = filmRepository;
 		this.cinemaScreeningRepository = cinemaScreeningRepository;
@@ -38,7 +32,7 @@ public class DistopiaApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) {
 
-		System.out.println("#######################");
+/*		System.out.println("#######################");
 		System.out.println("# TEST DE CityService #");
 		System.out.println("#######################");
 
@@ -55,7 +49,33 @@ public class DistopiaApplication implements CommandLineRunner {
 		System.out.println(cityService.getCityById(newCity.getId()));
 
 		System.out.println("SUPPRESSION D'UNE VILLE");
-		cityService.deleteCity(newCity.getId());
+		cityService.deleteCity(newCity.getId());*/
+
+		System.out.println("#######################");
+		System.out.println("# TEST DE CinemaService #");
+		System.out.println("#######################");
+
+		cinemaService.getAllCinemas().forEach(System.out::println);
+		Cinema cinema = cinemaService.getCinemaById(1L);
+
+		System.out.println("CREATION D'UN NOUVEAU CINEMA");
+		Cinema newCinema = cinemaService.saveCinema(new Cinema("Cine_test", "test", cinema.getCity()));
+		System.out.println(newCinema);
+
+		System.out.println("MODIFICATION D'UN CINEMA");
+		newCinema.setName("Cine_test2");
+		cinemaService.saveCinema(newCinema);
+		System.out.println(cinemaService.getCinemaById(newCinema.getId()));
+
+		System.out.println("RECUPERATION DES CINEMAS DEPUIS L'ID DE LA VILLE");
+		cinemaService.getCinemasByCityId(1L).forEach(System.out::println);
+
+		System.out.println("RECHERCHE DES CINEMAS PAR MOT-CLE");
+		cinemaService.searchCinemas("UGC").forEach(System.out::println);
+
+		System.out.println("SUPPRESSION D'UNE CINEMA");
+		cinemaService.deleteCinema(newCinema.getId());
+
 	}
 
 }
