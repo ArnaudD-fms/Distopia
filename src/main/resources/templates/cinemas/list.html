@@ -9,6 +9,10 @@
 
 <h1>Gestion des cinémas</h1>
 
+<!-- Messages de confirmation et d'erreur -->
+<p th:if="${success}" th:text="${success}" style="color: green;"></p>
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
 <!-- Formulaire de recherche et de filtrage -->
 <form th:action="@{/cinemas}" method="get">
 
@@ -40,6 +44,9 @@
 
 </form>
 
+<!-- Ajout d'un cinéma -->
+<a th:href="@{/cinemas/add}">Ajouter un cinéma</a>
+
 <!-- Liste des cinémas -->
 <table>
     <thead>
@@ -59,6 +66,22 @@
         <td th:text="${cinema.address}"></td>
         <td th:text="${cinema.city.name}"></td>
 
+        <td>
+            <a th:href="@{/cinemas/edit/{id}(id=${cinema.id})}">
+                Modifier
+            </a>
+
+            <form th:action="@{/cinemas/delete/{id}(id=${cinema.id})}"
+                  method="post"
+                  style="display: inline;">
+
+                <button type="submit"
+                        onclick="return confirm('Confirmer la suppression ?')">
+                    Supprimer
+                </button>
+
+            </form>
+        </td>
     </tr>
 
     <tr th:if="${#lists.isEmpty(cinemas)}">

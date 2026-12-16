@@ -1,10 +1,10 @@
 package fr.fms.Distopia.services.impl;
 
+import fr.fms.Distopia.dao.CityRepository;
 import fr.fms.Distopia.entities.Cinema;
 import fr.fms.Distopia.dao.CinemaRepository;
 import fr.fms.Distopia.dao.CinemaScreeningRepository;
 import fr.fms.Distopia.services.CinemaService;
-import fr.fms.Distopia.services.CityService;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.*;
 import org.springframework.stereotype.Service;
@@ -24,6 +24,7 @@ public class CinemaServiceImpl implements CinemaService {
 
     private final CinemaRepository cinemaRepository;
     private final CinemaScreeningRepository cinemaScreeningRepository;
+    private final CityRepository cityRepository;
 
     @Override
     public List<Cinema> getAllCinemas() {
@@ -39,6 +40,13 @@ public class CinemaServiceImpl implements CinemaService {
 
     @Override
     public Cinema saveCinema(Cinema cinema) {
+        if (cinema.getCity() == null || cinema.getCity().getId() == null) {
+            throw new IllegalArgumentException("La ville est obligatoire");
+        }
+
+        if (!cityRepository.existsById(cinema.getCity().getId())) {
+            throw new EntityNotFoundException("Ville introuvable");
+        }
         return cinemaRepository.save(cinema);
     }
 

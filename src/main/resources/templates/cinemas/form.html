@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Distopia - Formulaire cinéma</title>
+</head>
+<body>
+
+<h1 th:text="${cinema.id == null ? 'Ajouter un cinéma' : 'Modifier un cinéma'}">
+</h1>
+
+<form th:action="@{/cinemas/save}" th:object="${cinema}" method="post">
+
+    <!-- Identifiant du cinéma -->
+    <input type="hidden" th:field="*{id}">
+
+    <!-- Erreurs globales -->
+    <div th:if="${#fields.hasGlobalErrors()}">
+        <p th:each="err : ${#fields.globalErrors()}"
+           th:text="${err}"
+           style="color: red;">
+        </p>
+    </div>
+
+    <!-- Nom -->
+    <div>
+        <label for="name">Nom du cinéma :</label>
+
+        <input type="text" th:field="*{name}">
+
+        <span th:if="${#fields.hasErrors('name')}"
+              th:errors="*{name}"
+              style="color: red;">
+            </span>
+    </div>
+
+    <!-- Adresse -->
+    <div>
+        <label for="address">Adresse :</label>
+
+        <input type="text" th:field="*{address}">
+
+        <span th:if="${#fields.hasErrors('address')}"
+              th:errors="*{address}"
+              style="color: red;">
+            </span>
+    </div>
+
+    <!-- Ville -->
+    <div>
+        <label for="city.id">Ville :</label>
+
+        <select th:field="*{city.id}">
+
+            <option value="">Sélectionner une ville</option>
+
+            <option th:each="city : ${cities}"
+                    th:value="${city.id}"
+                    th:text="${city.name}">
+            </option>
+
+        </select>
+
+        <span th:if="${#fields.hasErrors('city')}"
+              th:errors="*{city}"
+              style="color: red;">
+            </span>
+
+        <span th:if="${#fields.hasErrors('city.id')}"
+              th:errors="*{city.id}"
+              style="color: red;">
+            </span>
+    </div>
+
+    <!-- Actions -->
+    <div>
+        <button type="submit">Enregistrer</button>
+
+        <a th:href="@{/cinemas}">Annuler</a>
+    </div>
+
+</form>
+
+</body>
+</html>

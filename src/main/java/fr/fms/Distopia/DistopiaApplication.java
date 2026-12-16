@@ -103,7 +103,7 @@ public class DistopiaApplication implements CommandLineRunner {
 		System.out.println("SUPPRESSION D'UNE FILM");
 		filmService.deleteFilm(newFilm.getId());*/
 
-		System.out.println("#######################");
+/*		System.out.println("#######################");
 		System.out.println("# TEST DE CinemaScreeningService #");
 		System.out.println("#######################");
 
@@ -137,7 +137,7 @@ public class DistopiaApplication implements CommandLineRunner {
 
 		System.out.println("SUPPRESSION D'UNE SEANCE");
 		cinemaScreeningService.deleteScreening(newScreening.getId());
-		cinemaScreeningService.deleteScreening(newScreening2.getId());
+		cinemaScreeningService.deleteScreening(newScreening2.getId());*/
 
 	}
 
