@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Distopia - Liste des villes</title>
+</head>
+<body>
+
+<h1>Gestion des villes</h1>
+
+<!-- Messages de confirmation et d'erreur -->
+<p th:if="${success}" th:text="${success}" style="color: green;"></p>
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+<!-- Ajout d'une ville -->
+<a th:href="@{/cities/add}">Ajouter une ville</a>
+
+<!-- Liste des villes -->
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Département</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="city : ${cities}">
+        <td th:text="${city.id}"></td>
+        <td th:text="${city.name}"></td>
+        <td th:text="${city.department}"></td>
+
+        <td>
+            <a th:href="@{/cities/edit/{id}(id=${city.id})}">
+                Modifier
+            </a>
+
+            <form th:action="@{/cities/delete/{id}(id=${city.id})}"
+                  method="post"
+                  style="display: inline;">
+
+                <button type="submit"
+                        onclick="return confirm('Confirmer la suppression ?')">
+                    Supprimer
+                </button>
+
+            </form>
+        </td>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(cities)}">
+        <td colspan="4">Aucune ville enregistrée.</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
