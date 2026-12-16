@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Distopia - Formulaire film</title>
+</head>
+<body>
+
+<h1 th:text="${film.id == null ? 'Ajouter un film' : 'Modifier un film'}">
+</h1>
+
+<form th:action="@{/films/save}" th:object="${film}" method="post">
+
+    <!-- Identifiant du film -->
+    <input type="hidden" th:field="*{id}">
+
+    <!-- Erreurs globales -->
+    <div th:if="${#fields.hasGlobalErrors()}">
+        <p th:each="err : ${#fields.globalErrors()}"
+           th:text="${err}"
+           style="color: red;">
+        </p>
+    </div>
+
+    <!-- Nom -->
+    <div>
+        <label for="name">Nom du film :</label>
+
+        <input type="text" th:field="*{name}">
+
+        <span th:if="${#fields.hasErrors('name')}"
+              th:errors="*{name}"
+              style="color: red;">
+            </span>
+    </div>
+
+    <!-- Synopsis -->
+    <div>
+        <label for="synopsis">Synopsis :</label>
+
+        <textarea th:field="*{synopsis}"
+                  rows="6"
+                  cols="50"></textarea>
+
+        <span th:if="${#fields.hasErrors('synopsis')}"
+              th:errors="*{synopsis}"
+              style="color: red;">
+            </span>
+    </div>
+
+    <!-- Actions -->
+    <div>
+        <button type="submit">Enregistrer</button>
+
+        <a th:href="@{/films}">Annuler</a>
+    </div>
+
+</form>
+
+</body>
+</html>

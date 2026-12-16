@@ -5,9 +5,11 @@ import fr.fms.Distopia.entities.Cinema;
 import fr.fms.Distopia.services.FilmService;
 import fr.fms.Distopia.services.CinemaService;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.validation.Valid;
 import lombok.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
@@ -66,5 +68,50 @@ public class FilmController {
 
             return "redirect:/films";
         }
+    }
+
+    /**
+     * Affiche le formulaire d'ajout d'un film.
+     *
+     * @param model modèle contenant les données de la vue
+     * @return formulaire de gestion d'un film
+     */
+    @GetMapping("/add")
+    public String addFilm(Model model) {
+        model.addAttribute("film", new Film());
+
+        return "films/form";
+    }
+
+    /**
+     * Enregistre un nouveau film ou modifie un film existant.
+     *
+     * @param film film issu du formulaire
+     * @param bindingResult résultat de la validation
+     * @param redirectAttributes attributs transmis après redirection
+     * @return redirection vers la liste ou formulaire en cas d'erreur
+     */
+    @PostMapping("/save")
+    public String saveFilm(@Valid @ModelAttribute("film") Film film,
+                           BindingResult bindingResult,
+                           RedirectAttributes redirectAttributes) {
+
+        if (bindingResult.hasErrors()) {
+            return "films/form";
+        }
+
+        try {
+            filmService.saveFilm(film);
+
+            redirectAttributes.addFlashAttribute(
+                    "success", "Le film a été enregistré avec succès");
+
+        } catch (EntityNotFoundException e) {
+            bindingResult.reject("film.notFound", e.getMessage());
+
+            return "films/form";
+        }
+
+        return "redirect:/films";
     }
 }

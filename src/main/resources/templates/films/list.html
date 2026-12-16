@@ -1,13 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Distopia - Liste des films</title>
 </head>
-
 <body>
 
-<h1>Gestion des films</h1>
+<!-- Titre dynamique -->
+<h1 th:text="${cinema != null ? 'Films du cinéma ' + cinema.name : 'Gestion des films'}">
+</h1>
+
+<!-- Messages de confirmation et d'erreur -->
+<p th:if="${success}" th:text="${success}" style="color: green;"></p>
+<p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
+<!-- Navigation -->
+<div th:if="${cinema != null}">
+    <a th:href="@{/cinemas}">Retour aux cinémas</a>
+    <a th:href="@{/films}">Voir tous les films</a>
+</div>
+
+<!-- Ajout d'un film -->
+<a th:href="@{/films/add}">Ajouter un film</a>
 
 <!-- Liste des films -->
 <table>
@@ -16,6 +31,7 @@
         <th>ID</th>
         <th>Nom</th>
         <th>Synopsis</th>
+        <th>Actions</th>
     </tr>
     </thead>
 
@@ -24,8 +40,14 @@
         <td th:text="${film.id}"></td>
         <td th:text="${film.name}"></td>
         <td th:text="${film.synopsis}"></td>
+
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(films)}">
+        <td colspan="4">Aucun film trouvé.</td>
     </tr>
     </tbody>
 </table>
 
 </body>
+</html>
