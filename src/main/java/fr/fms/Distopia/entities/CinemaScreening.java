@@ -54,9 +54,9 @@ public class CinemaScreening {
     /**
      * Instancie une séance de projection avec sa date et heure, son cinéma et son film.
      *
-     * @param startTime date et heure de la séance de projection.
-     * @param cinema cinéma dans lequel a lieu la séance de projection.
-     * @param film film projeté lors de la séance de projection.
+     * @param startTime date et heure de la séance de projection
+     * @param cinema cinéma dans lequel a lieu la séance de projection
+     * @param film film projeté lors de la séance de projection
      */
     public CinemaScreening(LocalDateTime startTime, Cinema cinema, Film film) {
         this.startTime = startTime;

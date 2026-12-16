@@ -12,30 +12,30 @@ public interface FilmService {
     /**
      * Récupère tous les films enregistrés.
      *
-     * @return liste des films.
+     * @return liste des films
      */
     List<Film> getAllFilms();
 
     /**
      * Récupère un film à partir de son identifiant.
      *
-     * @param id identifiant du film.
-     * @return film correspondant à l'identifiant.
+     * @param id identifiant du film
+     * @return film correspondant à l'identifiant
      */
     Film getFilmById(Long id);
 
     /**
      * Enregistre un nouveau film ou modifie un film existant.
      *
-     * @param film film à enregistrer.
-     * @return film enregistré.
+     * @param film film à enregistrer
+     * @return film enregistré
      */
     Film saveFilm(Film film);
 
     /**
      * Supprime un film à partir de son identifiant.
      *
-     * @param id identifiant du film.
+     * @param id identifiant du film
      */
     void deleteFilm(Long id);
 

@@ -40,8 +40,8 @@ public class City {
     /**
      * Instancie une ville avec son nom et son code de département
      *
-     * @param name nom de la ville.
-     * @param department code du département auquel appartient la ville.
+     * @param name nom de la ville
+     * @param department code du département auquel appartient la ville
      */
     public City(String name, String department) {
         this.name = name;

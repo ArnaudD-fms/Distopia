@@ -12,37 +12,37 @@ public interface CinemaService {
     /**
      * Récupère tous les cinémas enregistrés.
      *
-     * @return liste des cinémas.
+     * @return liste des cinémas
      */
     List<Cinema> getAllCinemas();
 
     /**
      * Récupère un cinéma à partir de son identifiant.
      *
-     * @param id identifiant du cinéma.
+     * @param id identifiant du cinéma
      */
     Cinema getCinemaById(Long id);
 
     /**
      * Enregistre un nouveau cinéma ou modifie un cinéma existant.
      *
-     * @param cinema cinéma à enregistrer.
-     * @return cinéma enregistré.
+     * @param cinema cinéma à enregistrer
+     * @return cinéma enregistré
      */
     Cinema saveCinema(Cinema cinema);
 
     /**
      * Supprime un cinéma à partir de son identifiant.
      *
-     * @param id identifiant du cinéma.
+     * @param id identifiant du cinéma
      */
     void deleteCinema(Long id);
 
     /**
      * Récupère tous les cinémas associés à une ville.
      *
-     * @param cityId identifiant de la ville.
-     * @return liste des cinémas de la ville.
+     * @param cityId identifiant de la ville
+     * @return liste des cinémas de la ville
      */
     List<Cinema> getCinemasByCityId(Long cityId);
 
@@ -50,8 +50,8 @@ public interface CinemaService {
      * Recherche les cinémas dont le nom contient le mot-clé fourni,
      * sans distinction entre majuscules et minuscules.
      *
-     * @param keyword mot-clé recherché.
-     * @return liste des cinémas correspondant à la recherche.
+     * @param keyword mot-clé recherché
+     * @return liste des cinémas correspondant à la recherche
      */
     List<Cinema> searchCinemas(String keyword);
 }

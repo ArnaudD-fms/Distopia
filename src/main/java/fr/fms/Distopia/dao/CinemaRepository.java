@@ -18,9 +18,9 @@ public interface CinemaRepository extends JpaRepository<Cinema, Long> {
     /**
      * Récupère tous les cinémas associés à une ville.
      *
-     * @param cityId identifiant de la ville.
+     * @param cityId identifiant de la ville
      * @return liste des cinémas associés à la ville,
-     *         ou une liste vide si aucun cinéma n'est trouvé.
+     *         ou une liste vide si aucun cinéma n'est trouvé
      */
     List<Cinema> findByCityId(Long cityId);
 
@@ -28,9 +28,9 @@ public interface CinemaRepository extends JpaRepository<Cinema, Long> {
      * Recherche les cinémas dont le nom contient le mot-clé
      * fourni, sans distinction entre majuscules et minuscules.
      *
-     * @param keyword mot-clé recherché.
+     * @param keyword mot-clé recherché
      * @return liste des cinémas correspondant à la recherche,
-     *         ou une liste vide si aucun cinéma n'est trouvé.
+     *         ou une liste vide si aucun cinéma n'est trouvé
      */
     List<Cinema> findByNameContainingIgnoreCase(String keyword);
 

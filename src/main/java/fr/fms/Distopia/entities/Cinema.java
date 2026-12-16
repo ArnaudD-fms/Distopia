@@ -51,9 +51,9 @@ public class Cinema {
     /**
      * Instance un cinéma avec son nom, son adresse, et sa ville
      *
-     * @param name nom du cinéma.
-     * @param address adresse du cinéma.
-     * @param city ville dans laquelle se trouve le cinéma.
+     * @param name nom du cinéma
+     * @param address adresse du cinéma
+     * @param city ville dans laquelle se trouve le cinéma
      */
     public Cinema(String name, String address, City city) {
         this.name = name;

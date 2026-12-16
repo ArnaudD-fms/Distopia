@@ -39,8 +39,8 @@ public class Film {
     /**
      * Instance un film avec son nom et son synopsis
      *
-     * @param name nom du film.
-     * @param synopsis synopsis du film.
+     * @param name nom du film
+     * @param synopsis synopsis du film
      */
     public Film(String name, String synopsis) {
         this.name = name;

@@ -19,11 +19,11 @@ import java.util.List;
 public interface FilmRepository extends JpaRepository<Film, Long> {
 
     /**
-     * Récupère tous les films associés à un cinéma
+     * Récupère tous les films associés à un cinéma.
      *
-     * @param cinemaId identifiant du cinéma.
+     * @param cinemaId identifiant du cinéma
      * @return liste des films associés au cinéma,
-     *          ou une liste vide si aucun film n'est trouvé.
+     *          ou une liste vide si aucun film n'est trouvé
      */
     @Query("SELECT DISTINCT cs.film FROM CinemaScreening cs WHERE cs.cinema.id = :cinemaId")
     List<Film> findByCinemaId(@Param("cinemaId") Long cinemaId);
