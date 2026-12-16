@@ -84,6 +84,31 @@ public class FilmController {
     }
 
     /**
+     * Affiche le formulaire de modification d'un film.
+     *
+     * @param id identifiant du film à modifier
+     * @param model modèle contenant les données de la vue
+     * @param redirectAttributes attributs transmis après redirection
+     * @return formulaire de modification ou redirection en cas d'erreur
+     */
+    @GetMapping("/edit/{id}")
+    public String editFilm(@PathVariable("id") Long id,
+                           Model model,
+                           RedirectAttributes redirectAttributes) {
+
+        try {
+            model.addAttribute("film", filmService.getFilmById(id));
+
+            return "films/form";
+
+        } catch (EntityNotFoundException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+
+            return "redirect:/films";
+        }
+    }
+
+    /**
      * Enregistre un nouveau film ou modifie un film existant.
      *
      * @param film film issu du formulaire
@@ -110,6 +135,30 @@ public class FilmController {
             bindingResult.reject("film.notFound", e.getMessage());
 
             return "films/form";
+        }
+
+        return "redirect:/films";
+    }
+
+    /**
+     * Supprime un film à partir de son identifiant.
+     *
+     * @param id identifiant du film à supprimer
+     * @param redirectAttributes attributs transmis après redirection
+     * @return redirection vers la liste des films
+     */
+    @PostMapping("/delete/{id}")
+    public String deleteFilm(@PathVariable("id") Long id,
+                             RedirectAttributes redirectAttributes) {
+
+        try {
+            filmService.deleteFilm(id);
+
+            redirectAttributes.addFlashAttribute(
+                    "success", "Le film a été supprimé avec succès");
+
+        } catch (EntityNotFoundException | IllegalStateException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
 
         return "redirect:/films";

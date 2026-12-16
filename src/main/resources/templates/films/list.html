@@ -41,6 +41,22 @@
         <td th:text="${film.name}"></td>
         <td th:text="${film.synopsis}"></td>
 
+        <td>
+            <a th:href="@{/films/edit/{id}(id=${film.id})}">
+                Modifier
+            </a>
+
+            <form th:action="@{/films/delete/{id}(id=${film.id})}"
+                  method="post"
+                  style="display: inline;">
+
+                <button type="submit"
+                        onclick="return confirm('Confirmer la suppression ?')">
+                    Supprimer
+                </button>
+
+            </form>
+        </td>
     </tr>
 
     <tr th:if="${#lists.isEmpty(films)}">
