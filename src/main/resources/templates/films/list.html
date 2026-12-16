@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Distopia - Liste des films</title>
+</head>
+
+<body>
+
+<h1>Gestion des films</h1>
+
+<!-- Liste des films -->
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Synopsis</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="film : ${films}">
+        <td th:text="${film.id}"></td>
+        <td th:text="${film.name}"></td>
+        <td th:text="${film.synopsis}"></td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
