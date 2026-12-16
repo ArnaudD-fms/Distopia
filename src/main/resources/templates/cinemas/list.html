@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Distopia - Liste des cinémas</title>
+</head>
+<body>
+
+<h1>Gestion des cinémas</h1>
+
+<!-- Formulaire de recherche et de filtrage -->
+<form th:action="@{/cinemas}" method="get">
+
+    <label for="keyword">Mot-clé :</label>
+
+    <input type="text"
+           id="keyword"
+           name="keyword"
+           th:value="${keyword}"
+           placeholder="Rechercher un cinéma">
+
+    <label for="cityId">Ville :</label>
+
+    <select id="cityId" name="cityId">
+
+        <option value="">Toutes les villes</option>
+
+        <option th:each="city : ${cities}"
+                th:value="${city.id}"
+                th:text="${city.name}"
+                th:selected="${city.id == cityId}">
+        </option>
+
+    </select>
+
+    <button type="submit">Rechercher</button>
+
+    <a th:href="@{/cinemas}">Réinitialiser</a>
+
+</form>
+
+<!-- Liste des cinémas -->
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Adresse</th>
+        <th>Ville</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="cinema : ${cinemas}">
+        <td th:text="${cinema.id}"></td>
+        <td th:text="${cinema.name}"></td>
+        <td th:text="${cinema.address}"></td>
+        <td th:text="${cinema.city.name}"></td>
+
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(cinemas)}">
+        <td colspan="5">Aucun cinéma trouvé.</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
