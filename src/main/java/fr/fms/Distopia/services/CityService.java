@@ -14,7 +14,7 @@ public interface CityService {
      *
      * @return listes des villes.
      */
-    List<City> gatAllCites();
+    List<City> getAllCities();
 
     /**
      * Récupère une ville à partir de son identifiant

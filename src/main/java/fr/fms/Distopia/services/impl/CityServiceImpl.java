@@ -25,7 +25,7 @@ public class CityServiceImpl implements CityService {
     private final CinemaRepository cinemaRepository;
 
     @Override
-    public List<City> gatAllCites() {
+    public List<City> getAllCities() {
         return cityRepository.findAll();
     }
 
